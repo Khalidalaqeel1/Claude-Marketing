@@ -29,6 +29,23 @@ Calendly link: `https://calendly.com/business-clean-basket/30min`
 - If a classifier/safety block happens, stop and ask the user.
 - Send in rounds of ~12 parallel `send_message` calls; log after each round so a crash doesn't cause duplicates.
 
+## Which mode? (decide first)
+
+| User says | Do |
+|---|---|
+| "cont", "another 200", "send batch", "do follow up" | **Mode A – Send run**: sections 1→5 below, in this order: replies → bounces+replacements → 200 new → 200 follow-ups → report. |
+| Daily scheduled trigger fires, or "check replies", "any news?" | **Mode B – Daily check** (section 8): read-only except calendar events. Sends nothing. |
+| "report", "md" | Section 7 report; write an `.md` file in the scratchpad and send it with SendUserFile. |
+
+### Mode A step by step (what a full "cont" run looks like)
+1. Read `progress.txt` (if it exists) to see where the last run stopped. If the work dir is empty, rebuild state (last section).
+2. **Replies first** (section 4): answer every "مهتم" without a number with the phone-request template; record numbers.
+3. **Bounces** (section 5): log them, then send the same number of replacement emails to brand-new leads.
+4. **200 new emails**: run `select.py`; if fewer than ~220 candidates, crawl more (section 1). Take the top 200 after review, dedupe with `in:sent {to:…}`, send in rounds of 12, log every round.
+5. **200 follow-ups** (section 3) to threads ≥2 days old with no reply.
+6. Re-check bounces from today's sends (they arrive within minutes–hours) and send replacements.
+7. Report in Arabic (section 7).
+
 ## Work directory
 
 Use a scratch work dir (e.g. `$SCRATCH/outreach`). Files:
@@ -101,6 +118,30 @@ Calendly "New Event" emails create calendar events automatically — just list t
 ## 7. Report to the user (Arabic)
 
 Short sections: what was sent (new / follow-ups / replacements), new Calendly bookings, new phone numbers (table: name, number, note), replies needing the user's action, declines, bounced addresses, and still-pending decisions. Offer an `.md` copy if asked.
+
+## 8. Daily check (Mode B — sends nothing)
+
+Used by the scheduled trigger "متابعة ردود حملة المكاتب العقارية" and when the user asks for news. **Never send email or WhatsApp in this mode**, even for bounces or "مهتم" replies — list them and offer to do it.
+
+1. Search (pageSize 50, `THREAD_VIEW_SUMMARY`):
+   - `in:inbox newer_than:2d -from:business@clean-basket.com -from:mailer-daemon -from:calendly -from:airbnb.com -from:hatif.io`
+   - `from:calendly newer_than:2d` (New Event / Canceled)
+   - `{from:mailer-daemon from:postmaster} newer_than:2d`
+2. For every outreach reply, `get_thread` (MINIMAL) and look at the **last** message: if it's ours, we already answered (just "waiting for number"); if it's theirs, classify (number / مهتم without number / question / decline / proposed time).
+3. Calendly: read the email (PLAIN_TEXT) for name, time and phone; confirm the event exists with `list_events` (Calendly creates it). Don't duplicate.
+4. A reply that proposes a **specific future** date/time → create "اجتماع سويتي × <الجهة>" (30 min, Asia/Riyadh, Meet, invite them) after checking the calendar. Vague ("عصر الأحد") or already past → don't create; list it for the user.
+5. Bounces: get the address from each snippet. "Inbox full" (452 4.2.2) and "server did not accept" both count as bounces. "Delay" notices are not bounces yet. Append to `bounced.txt` + `exclude_emails.txt`; list them and offer replacements.
+6. Append new numbers to `leads_phones.txt`.
+7. Non-campaign mail on the same inbox (Clean Basket customer complaints, invoices) → one line each under "خارج الحملة".
+8. Report (section 7). If nothing is new, one line: "ما فيه جديد اليوم."
+
+## Lessons learned
+
+- Gmail search previews show at most a few messages; the newest may be missing. Always `get_thread` before saying a reply is unanswered.
+- Unix-timestamp `after:` sometimes returns nothing; use `newer_than:Nd` or `after:YYYY/MM/DD`.
+- Large `list_events` output gets saved to a file — read it with `jq`.
+- The user often answers replies manually from the phone ("زودني برقم جوالك"); check before replying so they don't get two messages.
+- Keep a `progress.txt` line after every round; sessions can be cut off mid-batch.
 
 ## Rebuilding state in a new session
 
