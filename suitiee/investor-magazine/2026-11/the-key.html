@@ -1,589 +1,234 @@
 <title>The Key · Suitiee No. 1</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Playfair+Display:wght@700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;800;900&family=IBM+Plex+Sans+Arabic:wght@400;600&family=IBM+Plex+Sans:wght@400;600&family=Playfair+Display:wght@800&display=swap">
 <style>
-/* Layout: one long magazine column. Espresso bands (cover, feature, closing) carry the photos;
-   sand pages carry the reading. The arch from the Suitiee mark returns as four "doors". */
+/* Layout: an executive summary in stacked bands. Espresso bands carry the hero numbers,
+   sand pages carry the charts, and the mashrabiya lattice sits quietly behind both. */
 :root{
-  --page:#FAF7F0; --ink:#2B1D14; --muted:#6F5848; --line:#E2D6C4; --card:#FFFFFF;
-  --accent:#A85A30; --accent-fill:#C2703D; --on-accent:#FFFFFF;
-  --saffron:#E0A33D; --on-saffron:#2B1D14; --palm:#3E6B4F;
-  --band:#2B1D14; --band-ink:#FAF7F0; --band-sub:#E3B08C; --band-line:#4A3426;
-  --ar-display:"Thmanyah Sans","Alexandria","IBM Plex Sans Arabic",system-ui,sans-serif;
-  --ar-body:"Thmanyah Sans","IBM Plex Sans Arabic","Alexandria",system-ui,sans-serif;
-  --en-display:"Playfair Display",Georgia,"Times New Roman",serif;
-  --en-body:"IBM Plex Sans","Inter",system-ui,sans-serif;
+  --page:#FAF7F0; --card:#FFFFFF; --ink:#2B1D14; --muted:#6F5848; --line:#E2D6C4;
+  --accent:#A85A30; --s1:#C2703D; --s2:#2A78B5; --track:#EDE3D3; --palm:#3E6B4F;
+  --band:#2B1D14; --band-ink:#FAF7F0; --band-sub:#E3B08C; --band-line:#4A3426; --saffron:#E0A33D;
+  --ar-display:"Thmanyah Sans","Alexandria","IBM Plex Sans Arabic",sans-serif;
+  --ar-body:"Thmanyah Sans","IBM Plex Sans Arabic","Alexandria",sans-serif;
+  --en-display:"Playfair Display",Georgia,serif; --en-body:"IBM Plex Sans",Arial,sans-serif;
+  --num:"Playfair Display",Georgia,serif;
+  --lat-page:url("data:image/png;base64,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"); --lat-band:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAABYCAYAAABxlTA0AAALBklEQVR42u2d3Wub1x3Hv+fleZVkW7GctHHbJC3xaJKLDmUwwkDtxSDLRWCDBAZbaWGQy/wJcv6Ewm4M+wtcxkoKJdALN1DKSGO2jiwdacvyMqdpnFi2JD9v520XtjwvSxNbOo/8aPR3YQyWH0kfned3zu93zscmyDFuvXfa819crQFA8u3Eo5mLV1IUIJpN0HeON/ZzBt5tibXXf/dZJ6/novghco1cAZd8zkiqiZHUZCt3TVHe9OwsjJaJAQCfOWxkAbfZCkMYQHNHv4+bsiiACYHxhJZJpolDo9EFHAaUJ5kmKsn07CxMkW5doUPlu9SwMmcwIKMImAilHABwGBOEFAuwz1wBxMhSwhdmG2zkAC80G8zhhPtuajotJoo2+Tz+ZknolGuqJJ05WHFHDvDUFHyqJNUp11hezooG+PjsTSHhKwBQ1Uf+yAGuVrs+AAjPyBOXbhZuBBMCQwOVAoBOHW/+HNjIAL7RPOYq4XgAIFokBoqVf7cmurtBbBQ1DCk71mgEIwO4dHgqJEwTzbh+cM+Ji1oEzFy8kvGQZwCwb78KAPurCeuAF5oNTj0RAoAOnOitS1clihvmfiteBwCVZt71uXpQeMAHXo3GqZJUM65v/xXdopeyJy8sxmnIMgCYrJbHmk27TKxebOlyPSwHzAeAMESn4KN3axTrf42vGW8jF79zuDFWSMDX5+pOu+tNAEDGiPj9Xz5bH5WGzMzFK6kJeZSkmrBSWlq6XA8LBbjZBJ2oudUS32jsxLzTunQJGiMUr3z+6RpjRACAEOG4mas7hQDcbIJeOP6zSVcZh6SauLK0duL8zQwjFuQSdMw7rcClhnYEvROGNRuQiQ24EtIlqSZSBt0j715dzSVRNkFnN7+f3fhi8uhvLF2uhypxqpsFiD70evSInFwUQwds5urON4Fbdf2NkSvLQffIL+3ANQsNfr/TdZMEjscpp9KjDIxF2x6jZWKEkepAWJZJ2BIvTDoZ6ovSBvQnIVNPrL5y/s/x0AAvXa6HjgjHEyWoLbjX5+pOFQhN4HoOJ5wqSREGSDJNfJc+FdrWz6IYmnHtQanUOFlaLUczZwbbntoOGQAERPe184vt3ValZLcQXvDpmDfueHG2MaF1uNM+cf5q3+vdWx+d9sLkcVkljkeV3JoTNONap45O3a4MxgMVPdD/teTzJx2WRl3uEM44GNv43QBADKOoySgRwUTWnT672Hepfuuj057TfVxlYAwAHEZE0nbbR969mlgFfGP+mDvtTIXtWISpkjTYXIrFvNPqd0IzCw2+dDca1wHzSapJDyo3TtZylpPjrwbpTm55Y0DwSYPd73RdlTi+Th0vQ8oCAMajph8o22N+/hw7xW9PaMn8JNXE96ihXCViLVw//O7VlDznwyPPAvBwGb4U8CURbm90acZ1qmT36G+udfrNd8sfnKpEESq9D0t6RuqWjltAdPLC4kCdNzN/jv0dDwM/yULXN04PyljIo/HPP10jfS4fly7XQ9blFaGMg20fnhOp5IHXTY6fu/nUTQVy673THgCUjiwzV3ss4pSLFeVs5cHN8EJPOZTGExPokrf6q9C2jwYAMJKaVMnu0a9/0SWXLtleN5Oly/WAdXkl44QDgJBGDnTXNZv00Y8/LnUzURIp4cG2dCahlCe0jCgRFZOoTuugBAByd/6n0wCQpJoE4bZex+bE4XpGckbi2rgT9wu2t+q4XaWTvXzGhJcePIjVQa65Uyi33/hkjIm0BACBpCYrp6vTZxejQa75xWt/CqZYNdi6u7dPyFEM421MzFuAjaRGc0erJNOub6QzHqWP16SwUTSYubpzJwxr1BM0kNS0ebr+2vnFtWEWEr2VT0sJGgBgvmgNAvnJJWWoyu7yinKcCmOEaUKVoP9JEUeBo/uXNT5cVMRyiXtj/phbTicnqbfxhLbeWFFfi2mC4s0G/SoOGL5CftvVADB/DqxxrjGVImV7DfdpdxOQ/5GuXM9FnPr1TyZSpCwuCFwAIBcWxaEoeqSZowHAeTGu5rUfN3Av4lnx5QenKqwjxwFg3yTatTPX2oNcb/MgIW2jrWTCnTfe/ttA7VCz0PDvLaeTAEC5Sl761eePR2YELzQbPIxQ8T1qSjRIameudQa9rSdeWt9nJK2W08nJSeJXB+3ZkreuJmFZdwDArJNgac5eDzh3wL1tIyOpuXULqxhgV9nM1Z07tbAWp4qQTBPqCaoZ1ypxBoZcO3Otk232gLNqecw07fOwfsFb7532ysbOtlEPLkkVoUrSkOnOw5Zokc3GvgXIG9tFihqexvwfL58qFR5w+PLjMmGaSC+Qg2wbbYdb4hsdu9pvr7VPXliMmG8P8szFKykdUwkA+GNOyRR50/P6XN1RyeaBkzSO+t02ehJux/HWt7dDp8/ahSzWwnXjbYziL8o/DwoLeCxkQW/Lvh2pOA+4eUA+/M7VtJeLpw5mhQVM6Gbu5SbN+umK7RSubciEwOhoI01IItyFZoMXDnDvuCpCoNUqJ3nDtQ05+/pQEilqqJK0YvE4qzXAMwcrbu+4auJ002HAtQn5+Oz7gruhRBhg0r1XPMBJ9VsHYQCv5KsP7y+qYcG1BZkQGIdHIsk0Ebri2KpyrQH24k0f48Ga2unqwRZcW5CTVEvfpcapMNZsFgiwMSA08CgAyHKg9gKuDcgVM64AgDBN3kSDFgbw7CxICsZ8l5oo1s+t3G7MH3PvhGGNsI0KzRbcQSF3WkwalRqqBJ3eF7BCpYjdjPZJNj5BPUERAZmnOjbhbof8sCVagceMkdTIrjdx3dJ5s0IDBoBEudRIahKuid9Cbv5GfaacRZsdaMI18e/H5P8eMCEwrt9tE66JL6lR1cG7Yt+X45dX9FQvDal1b30vZBxbOXhX7q/tXsL3TaDxZhdOlrcOJT6zbZqHW01tjcrdur95QX5aF26nOT4Pt9paiujH/bUNedClXx5utTXA/bq/tiBbWFfn4lZbAzyI+zsoZBtFS15utTXAg7q//UK2VRHm5VZbA2zD/d0tZJvldl5utdV1sA33d6eQbcLN0622CtiW+/s8yLYbRXm61dZLx+tz9fBAyPYBwHeRWjl5of/jUj1PwkhqCNcEwMrDlpA1i3AXmg3+6o/E/q2CxHJfxHqpbNP9fXIkG0mrtTCspR1BbbU483ar8+hFWHV/t0MGAMIUCZkduMNwq3Np9th2f3uQe10xKe1oY8Nwq3Prptl2f6fPLkav8OnvHrbEw0Ft0mG61bn2R2/MH3MPuBO1eFUTzRx9KIoekQEtokHjSf2Xm/HWi29/nNtfBqDNJqhpgpoc/jjbifM3s4ymqwgB6m0K1teHv6vwfXClDLp5wTXNDbbkn/ONF4DRcX8H6bTthVtN7v2x8VLvgaPg/vb73HvlVpMv/3CqAoyO+7tbCHvtVv9P3i26+7vTybUobvVzJ7aiub/PAlBEt3o3K4dCuL9bDZoRcatJP1D20v3dmpBHxK3ue+27V+7v1uNGxK0mg04mw3Z/AWCU3Gpi89MGivXvHHadc3Nwqwdu9gzb/c0z8nCrrfUfhuX+5hW23Wrr7cphub95hG23Ord+8DDc3zzCpludK2AMwf21HTbd6mEAzt39tR223OqhAQbydX9td9tsuNVDB5yn+2szbLjVewI4T/fX5ssc1K3eM8BAfu6vxaXZQG71ngPOy/21NhkP4FYXAnBe7q+t6NetLgxgIB/311b041YXDnAe7q+1CW6XbnUhAefh/tqIZnN3bnVhAf8QwL8B4AsZ+8SsSj8AAAAASUVORK5CYII=");
 }
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --page:#1A120C; --ink:#F3EBDD; --muted:#B9A593; --line:#3D2C20; --card:#241810;
-    --accent:#E0915F; --accent-fill:#C2703D; --on-accent:#FFFFFF;
-    --saffron:#E0A33D; --on-saffron:#2B1D14; --palm:#7FB493;
-    --band:#2B1D14; --band-ink:#FAF7F0; --band-sub:#E3B08C; --band-line:#4A3426;
-    color-scheme:dark;
-  }
-}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --page:#1A120C; --card:#241810; --ink:#F3EBDD; --muted:#B9A593; --line:#3D2C20;
+  --accent:#E0915F; --s1:#D9824A; --s2:#4B9AD6; --track:#33251B; --palm:#7FB493; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --page:#1A120C; --ink:#F3EBDD; --muted:#B9A593; --line:#3D2C20; --card:#241810;
-  --accent:#E0915F; --accent-fill:#C2703D; --on-accent:#FFFFFF;
-  --saffron:#E0A33D; --on-saffron:#2B1D14; --palm:#7FB493;
-  --band:#2B1D14; --band-ink:#FAF7F0; --band-sub:#E3B08C; --band-line:#4A3426;
-  color-scheme:dark;
-}
+  --page:#1A120C; --card:#241810; --ink:#F3EBDD; --muted:#B9A593; --line:#3D2C20;
+  --accent:#E0915F; --s1:#D9824A; --s2:#4B9AD6; --track:#33251B; --palm:#7FB493; color-scheme:dark}
 *{box-sizing:border-box}
-body{background:var(--page);color:var(--ink);margin:0;font-size:17px;line-height:1.75}
-.issue[lang="ar"]{font-family:var(--ar-body)}
-.issue[lang="en"]{font-family:var(--en-body);line-height:1.65}
-.issue[lang="ar"] :is(h1,h2,h3,.display){font-family:var(--ar-display);font-weight:800;line-height:1.3}
-.issue[lang="en"] :is(h1,h2,h3,.display){font-family:var(--en-display);font-weight:800;line-height:1.14;letter-spacing:-.01em}
-h1,h2,h3,p,ul,ol,figure{margin:0}
-h1,h2,h3{text-wrap:balance}
-ul,ol{padding:0;list-style:none}
-a{color:inherit}
-a:focus-visible{outline:2px solid var(--saffron);outline-offset:3px;border-radius:4px}
-img{display:block}
-strong{font-weight:600}
-.issue[lang="ar"] strong{font-weight:600}
-.num{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+body{background:var(--page);color:var(--ink);margin:0}
+h1,h2,h3,p,ul,ol,figure{margin:0} ul,ol{padding:0;list-style:none}
+.doc{max-width:794px;margin-inline:auto;font-size:16px;line-height:1.6;background:var(--page)}
+.doc[lang="ar"]{font-family:var(--ar-body)} .doc[lang="en"]{font-family:var(--en-body)}
+.doc[lang="ar"] :is(h1,h2,.disp){font-family:var(--ar-display);font-weight:800;line-height:1.3}
+.doc[lang="en"] :is(h1,h2,.disp){font-family:var(--en-display);font-weight:800;line-height:1.15}
+.n{font-family:var(--num);font-weight:800;line-height:1;direction:ltr;unicode-bidi:isolate;font-variant-numeric:lining-nums}
+.ltr{direction:ltr;unicode-bidi:isolate}
+.sec{padding-block:26px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));
+  background-color:var(--page);background-image:var(--lat-page);background-size:44px 44px}
+.band{background-color:var(--band);background-image:var(--lat-band);background-size:44px 44px;color:var(--band-ink)}
+.frieze{height:22px;background:var(--band) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22' viewBox='0 0 44 22'%3E%3Cpath d='M0 22 11 3l11 19zM22 22 33 3l11 19z' fill='%23E0A33D'/%3E%3Cpath d='M6 22l5-9 5 9zM28 22l5-9 5 9z' fill='%232B1D14'/%3E%3C/svg%3E") repeat-x;background-size:44px 22px}
+h2{font-size:1.5rem;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:10px;height:22px;border-radius:10px 10px 2px 2px;background:var(--s1);flex:none}
+.band h2::before{background:var(--saffron)}
+.sub{color:var(--muted);font-size:.86rem;margin:-10px 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
 
-.wrap{max-width:1040px;margin-inline:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
-.band{background:var(--band);color:var(--band-ink)}
-.page{padding-block:64px}
-.frieze{height:22px;background-color:var(--band);background-repeat:repeat-x;background-size:44px 22px;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22' viewBox='0 0 44 22'%3E%3Cpath d='M0 22 11 3l11 19zM22 22 33 3l11 19z' fill='%23E0A33D'/%3E%3Cpath d='M6 22l5-9 5 9zM28 22l5-9 5 9z' fill='%232B1D14'/%3E%3C/svg%3E")}
-.frieze.clay{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22' viewBox='0 0 44 22'%3E%3Cpath d='M0 22 11 3l11 19zM22 22 33 3l11 19z' fill='%23C2703D'/%3E%3Cpath d='M6 22l5-9 5 9zM28 22l5-9 5 9z' fill='%232B1D14'/%3E%3C/svg%3E")}
+/* header */
+.head{padding-block:22px 30px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:26px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:1.2rem}
+.brand svg{width:26px;height:32px;flex:none}
+.top a{color:var(--band-sub);font-size:.84rem;text-decoration:none;border:1px solid var(--band-line);border-radius:999px;padding:.2em .9em}
+.mast{font-size:3.6rem;color:var(--saffron);line-height:1.1}
+.doc[lang="ar"] .mast{font-weight:900}
+.mast-sub{color:var(--band-sub);font-size:.95rem;margin-bottom:14px}
+.pill{display:inline-block;background:var(--s1);color:#fff;border-radius:999px;padding:.25em 1em;font-weight:600;font-size:.86rem}
+.head h1{font-size:2.2rem;margin-top:18px}
+.dek{color:var(--band-sub);font-size:1.02rem;margin-top:4px}
 
-.label{color:var(--accent);font-weight:600;font-size:.86rem}
-.issue[lang="en"] .label{text-transform:uppercase;letter-spacing:.12em;font-size:.74rem}
-.band .label{color:var(--band-sub)}
-.pill{display:inline-block;background:var(--accent-fill);color:var(--on-accent);border-radius:999px;padding:.3em 1.05em;font-weight:600;font-size:.9rem}
-.lede{font-size:1.16rem;color:var(--muted);max-width:60ch}
-.band .lede{color:var(--band-sub)}
-.prose{max-width:66ch;display:grid;gap:1.05em}
-.prose h3{font-size:1.5rem;margin-top:.9em}
-.sechead{display:grid;gap:.5em;margin-bottom:36px}
-.sechead h2{font-size:clamp(1.9rem,4.6vw,2.9rem)}
+/* KPI tiles */
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--s1);border-radius:8px;padding:14px 14px 12px;min-width:0}
+.kpi .n{font-size:2.9rem;display:block;color:var(--ink)}
+.kpi b{display:block;font-weight:600;margin-top:8px;line-height:1.35}
+.kpi span.s{display:block;color:var(--muted);font-size:.8rem;margin-top:2px}
 
-/* cover */
-.cover{position:relative;overflow:hidden}
-.cover .grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);min-height:600px}
-.cover .text{padding-block:38px 56px;display:flex;flex-direction:column;gap:22px;min-width:0;
-  padding-inline-start:max(20px,calc((100vw - 1040px)/2 + 20px));padding-inline-end:28px}
-.cover .photo{position:relative;min-height:320px}
-.cover .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.issue[dir="rtl"] .cover .photo img{transform:scaleX(-1)}
-.cover .photo::after{content:"";position:absolute;inset:0}
-.issue[dir="ltr"] .cover .photo::after{background:linear-gradient(to right,var(--band) 0%,rgba(43,29,20,0) 42%)}
-.issue[dir="rtl"] .cover .photo::after{background:linear-gradient(to left,var(--band) 0%,rgba(43,29,20,0) 42%)}
-.mast{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.brand svg{width:34px;height:42px;flex:none}
-.brand b{font-family:var(--ar-display);font-weight:800;font-size:1.5rem;line-height:1}
-.issue[lang="en"] .brand b{font-family:var(--en-body);font-weight:600;letter-spacing:-.01em}
-.lang{display:flex;gap:4px;font-size:.84rem;border:1px solid var(--band-line);border-radius:999px;padding:3px}
-.lang a{text-decoration:none;padding:.22em .95em;border-radius:999px;color:var(--band-sub)}
-.lang a[aria-current="true"]{background:var(--band-ink);color:var(--band);font-weight:600}
-.nameplate{display:grid;gap:6px;margin-top:auto;padding-top:26px}
-.nameplate .title{font-size:clamp(3.4rem,10vw,6.4rem);line-height:1;color:var(--saffron)}
-.issue[lang="ar"] .nameplate .title{font-weight:900;line-height:1.15}
-.nameplate .sub{color:var(--band-sub);font-size:1rem}
-.cover h1{font-size:clamp(2rem,5vw,3.3rem)}
-.cover .hook{font-size:1.2rem;color:var(--band-sub);max-width:36ch}
-.meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:.9rem;color:var(--band-sub)}
+/* month strip + timeline */
+.strip{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:2px;direction:ltr;margin-bottom:6px}
+.strip i{height:22px;border-radius:3px;background:var(--track)}
+.strip i.on{background:var(--s1)}
+.strip-ax{display:flex;justify-content:space-between;direction:ltr;color:var(--muted);font-size:.74rem;margin-bottom:14px}
+.tl{display:grid;grid-template-columns:1fr;gap:0}
+.tl li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:10px;align-items:baseline;padding-block:8px;border-bottom:1px solid var(--line)}
+.tl .n{font-size:1.3rem;color:var(--accent);text-align:start;direction:ltr;unicode-bidi:isolate}
+.doc[dir="rtl"] .tl .n{text-align:right}
 
-/* intro */
-.intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:start}
-.intro .about{display:grid;gap:1em}
-.intro .about .big{font-size:1.5rem;line-height:1.5}
-.issue[lang="en"] .intro .about .big{font-family:var(--en-display);font-weight:700;line-height:1.3}
-.issue[lang="ar"] .intro .about .big{font-family:var(--ar-display);font-weight:600}
-.toc{border-top:3px solid var(--ink);padding-top:16px;display:grid;gap:0}
-.toc li{display:flex;gap:14px;align-items:baseline;padding-block:13px;border-bottom:1px solid var(--line)}
-.toc a{text-decoration:none;font-weight:600}
-.toc a:hover{color:var(--accent)}
-.toc .where{color:var(--muted);font-size:.9rem;margin-inline-start:auto;white-space:nowrap}
+/* bars */
+.bars{display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:7.4em minmax(0,1fr);gap:10px;align-items:center}
+.bar .lab{font-weight:600;font-size:.92rem;line-height:1.25}
+.bar .trk{display:flex;align-items:center;gap:8px;min-width:0}
+.bar .fill{height:18px;background:var(--s1);border-radius:0 4px 4px 0;flex:none}
+.doc[dir="rtl"] .bar .fill{border-radius:4px 0 0 4px}
+.bar .val{font-size:.9rem;white-space:nowrap}
+.bar .val .n{font-size:1.25rem}
+.cycle-t{font-weight:600;margin:20px 0 10px;font-size:.92rem;color:var(--muted)}
+.cycle{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cycle li{display:flex;align-items:center;gap:8px;background:var(--page);border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-weight:600;font-size:.9rem;min-width:0}
+.cycle .n{width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--page);display:grid;place-items:center;font-size:.86rem;flex:none}
 
-/* briefs */
-.briefs{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:0 40px}
-.brief{border-top:1px solid var(--line);padding-block:22px 26px;display:grid;gap:8px;align-content:start;min-width:0}
-.brief h3{font-size:1.22rem}
-.issue[lang="en"] .brief h3{font-size:1.32rem}
-.brief p{color:var(--muted);font-size:.98rem}
+/* glance band */
+.glance{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}
+.glance li{min-width:0}
+.glance .n{font-size:3.2rem;color:var(--saffron);display:block}
+.glance span{display:block;color:var(--band-ink);font-size:.9rem;margin-top:6px;line-height:1.4}
+.glance li:last-child{grid-column:1/-1}
+.partners{margin-top:20px;padding-top:14px;border-top:1px solid var(--band-line);color:var(--band-sub);font-size:.9rem;font-weight:600;white-space:pre-wrap}
 
-/* feature */
-.feature-head{position:relative;overflow:hidden}
-.feature-head img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.feature-head::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(30,19,12,.96) 8%,rgba(30,19,12,.62) 55%,rgba(30,19,12,.42) 100%)}
-.feature-head .wrap{position:relative;z-index:1;padding-block:170px 46px;display:grid;gap:16px}
-.feature-head h2{font-size:clamp(2.4rem,7vw,4.6rem);color:var(--band-ink)}
-.feature-body{padding-block:52px 68px}
-.doors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-block:34px 8px}
-.door{border:1.5px solid var(--band-line);border-radius:140px 140px 10px 10px;padding:54px 20px 24px;display:grid;gap:10px;align-content:start;text-align:center;min-width:0}
-.door .who{font-size:1.24rem;color:var(--saffron)}
-.door p{font-size:.95rem;color:var(--band-sub);line-height:1.65}
-.door .time{margin-top:6px;padding-top:12px;border-top:1px solid var(--band-line);font-size:.86rem;color:var(--band-ink)}
-.door .time b{font-size:1.5rem;font-weight:600;display:block;line-height:1.2}
-.feature-body .prose h3{color:var(--band-ink)}
-.feature-body .prose p{color:#EADFCF}
-.loop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 30px;margin-block:26px 6px;counter-reset:step}
-.loop li{counter-increment:step;border-top:1px solid var(--band-line);padding-block:16px 20px;display:grid;gap:4px;min-width:0}
-.loop li::before{content:counter(step);font-family:var(--en-display);font-weight:800;font-size:2rem;line-height:1;color:var(--accent-fill)}
-.loop b{font-weight:600;font-size:1.06rem;color:var(--band-ink)}
-.loop span{font-size:.93rem;color:var(--band-sub)}
-.facts{display:grid;gap:0;margin-top:8px}
-.facts li{padding-block:12px;border-bottom:1px solid var(--band-line);color:#EADFCF}
-.facts li b{color:var(--saffron);font-weight:600}
+/* market */
+.mkt{display:grid;grid-template-columns:1fr;gap:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.stat .n{font-size:3rem;display:block;color:var(--ink)}
+.stat b{display:block;font-weight:600;margin-top:8px;line-height:1.35}
+.stat span{display:block;color:var(--muted);font-size:.8rem;margin-top:2px}
+.chart h3{font-size:.95rem;font-weight:600;margin-bottom:6px}
+.legend{display:flex;gap:16px;font-size:.82rem;color:var(--muted);margin-bottom:12px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-inline-end:6px}
+.plot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:end;border-bottom:1.5px solid var(--ink);height:176px;padding-inline:6px}
+.grp{display:flex;justify-content:center;align-items:flex-end;gap:2px;height:100%}
+.col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;width:44%;max-width:64px}
+.col .v{font-size:.84rem;font-weight:600;margin-bottom:4px;direction:ltr}
+.col i{display:block;width:100%;border-radius:4px 4px 0 0}
+.xlab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;text-align:center;font-weight:600;font-size:.88rem;margin-top:8px;padding-inline:6px}
+.take{margin-top:14px;font-weight:600;font-size:1.02rem}
+.src{color:var(--muted);font-size:.74rem;margin-top:6px}
 
-/* promo — poster treatment from the Suitiee carousels */
-.promo{position:relative;overflow:hidden;border-radius:6px;min-height:430px;display:flex;align-items:flex-end}
-.promo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.promo::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(30,19,12,.78),rgba(30,19,12,.12) 70%)}
-.promo .copy{position:relative;z-index:1;padding:30px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;max-width:100%}
-.promo .box{background:#FAF7F0;color:#2B1D14;padding:.12em .42em;font-size:clamp(1.8rem,5.4vw,3.2rem)}
-.promo .bar{background:var(--saffron);color:var(--on-saffron);padding:.3em .7em;font-weight:600;font-size:1.05rem}
-.promo .dark{background:#2B1D14;color:#FAF7F0;padding:.3em .7em;font-size:1rem}
-.promo-note{margin-top:18px;color:var(--muted);max-width:66ch}
+/* hosts */
+.hstat{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.hstat .n{font-size:2.8rem;color:var(--accent)}
+.hstat span{color:var(--muted);font-size:.9rem}
+.hosts{display:grid;grid-template-columns:1fr;gap:8px}
+.hosts li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+.hosts .n{grid-row:span 2;font-size:1.5rem;color:var(--s1);align-self:center}
+.hosts b{font-weight:600}
+.hosts span{color:var(--muted);font-size:.84rem}
+.meter{display:flex;align-items:center;gap:12px;margin-top:14px;font-weight:600;font-size:.94rem}
+.dots{display:flex;gap:5px;direction:ltr}
+.dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--s1)}
+.dots i.f{background:var(--s1)}
 
-/* report glimpse */
-.glimpse-photo{position:relative;border-radius:6px;overflow:hidden;margin-bottom:34px}
-.glimpse-photo img{width:100%;height:auto;aspect-ratio:1400/560;object-fit:cover}
-.glimpse-photo figcaption{position:absolute;inset-inline-start:18px;bottom:18px;background:#FAF7F0;color:#2B1D14;padding:.2em .6em;font-size:1.25rem}
-.sample{display:flex;gap:18px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
-.sample .n{font-family:var(--en-display);font-weight:800;font-size:clamp(3rem,9vw,5rem);line-height:1;color:var(--accent)}
-.sample span{color:var(--muted);max-width:34ch}
-.themes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px;margin-block:22px 10px}
-.theme{border-top:1px solid var(--line);padding-block:20px 24px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-content:start}
-.theme .no{font-family:var(--en-body);font-weight:600;color:var(--accent);font-size:1.1rem;grid-row:span 2}
-.theme h3{font-size:1.2rem}
-.issue[lang="en"] .theme h3{font-size:1.3rem}
-.theme p{color:var(--muted);font-size:.98rem;grid-column:2}
-.market{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin-top:22px}
-.figure{border-top:3px solid var(--ink);padding-top:16px;display:grid;gap:6px;align-content:start;min-width:0}
-.figure .n{font-family:var(--en-display);font-weight:800;font-size:clamp(2.6rem,7vw,4rem);line-height:1.05}
-.figure p{color:var(--muted);font-size:.98rem;max-width:40ch}
-.figure small{color:var(--muted);font-size:.8rem}
-.takeaway{margin-top:30px;padding:22px 26px;background:var(--card);border:1px solid var(--line);border-radius:6px;max-width:70ch}
+/* december + close */
+.dec li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:11px;border-bottom:1px solid var(--band-line);flex-wrap:wrap}
+.dec li span:first-child{flex:1 1 220px;min-width:0;font-weight:600}
+.chip{font-size:.78rem;font-weight:600;border-radius:999px;padding:.2em .9em;white-space:nowrap;border:1.5px solid var(--band-sub);color:var(--band-sub)}
+.chip.go{background:var(--saffron);border-color:var(--saffron);color:#2B1D14}
+.ask{margin-top:22px;background:var(--saffron);color:#2B1D14;border-radius:10px;padding:16px 18px}
+.ask small{display:block;font-weight:600;font-size:.8rem;opacity:.8}
+.ask p{font-size:1.2rem}
+.close{display:flex;justify-content:space-between;gap:10px 20px;flex-wrap:wrap;margin-top:18px;font-weight:600}
+.close .c{color:var(--saffron);font-family:var(--en-body);user-select:all}
+.fine{margin-top:14px;padding-top:12px;border-top:1px solid var(--band-line);font-size:.72rem;color:#B9A593;line-height:1.6}
 
-/* radar */
-.radar{display:grid;gap:0;max-width:760px}
-.radar li{display:flex;gap:16px;align-items:baseline;justify-content:space-between;padding-block:15px;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.radar li span:first-child{min-width:0;flex:1 1 300px}
-.chip{font-size:.8rem;font-weight:600;border-radius:999px;padding:.18em .85em;border:1px solid currentColor;white-space:nowrap}
-.chip.go{color:var(--palm)} .chip.wip{color:var(--accent)} .chip.on{color:var(--muted)}
-
-/* closing */
-.closing{position:relative;overflow:hidden}
-.closing img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.closing::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(30,19,12,.95) 12%,rgba(30,19,12,.45) 100%)}
-.closing .wrap{position:relative;z-index:1;padding-block:190px 54px;display:grid;gap:14px}
-.closing .display{font-size:clamp(1.7rem,4.4vw,2.7rem);max-width:24ch}
-.closing p{color:var(--band-sub);max-width:52ch}
-.closing p.display{color:var(--band-ink);max-width:24ch}
-.cta{padding-block:52px;display:grid;gap:26px}
-.cta .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px}
-.cta h3{font-size:1.4rem;margin-bottom:6px}
-.cta p{color:var(--band-sub)}
-.contact{display:flex;gap:10px 22px;flex-wrap:wrap;margin-top:10px;font-family:var(--en-body);font-weight:600;color:var(--saffron);user-select:all}
-.fine{border-top:1px solid var(--band-line);padding-top:20px;font-size:.84rem;color:#B9A593;max-width:none}
-
-@media (max-width:860px){
-  .cover .grid{grid-template-columns:1fr;min-height:0}
-  .cover .photo{order:-1;min-height:240px}
-  .issue .cover .photo::after{background:linear-gradient(to top,var(--band) 0%,rgba(43,29,20,0) 60%)}
-  .cover .text{padding-inline:max(20px,env(safe-area-inset-left,0px)) max(20px,env(safe-area-inset-right,0px));padding-block:20px 44px}
-  .nameplate{padding-top:8px}
-  .intro{grid-template-columns:1fr;gap:34px}
-  .doors{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .loop{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .themes,.market,.cta .row{grid-template-columns:1fr}
-  .page{padding-block:46px}
-  .feature-head .wrap{padding-block:120px 36px}
-  .closing .wrap{padding-block:140px 44px}
+@media (min-width:700px){
+  .sec{padding:24px 44px}
+  .head{padding-block:26px 30px}
+  .head-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:30px}
+  .mast{font-size:4.4rem}
+  .head h1{font-size:2.4rem;margin-top:0}
+  .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .kpi .n{font-size:2.7rem}
+  .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+  .tl{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+  .cycle{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .cycle li{flex-direction:column;border-radius:10px;padding:8px 4px;text-align:center;gap:4px;font-size:.84rem}
+  .glance{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .glance li:last-child{grid-column:auto}
+  .mkt{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:16px;align-items:stretch}
+  .mkt .stats{display:grid;gap:12px}
+  .hosts{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media (max-width:460px){
-  body{font-size:16px}
-  .doors{grid-template-columns:1fr}
-  .door{border-radius:110px 110px 10px 10px;padding-top:44px}
-  .loop{grid-template-columns:1fr}
-  .promo .copy{padding:20px}
-  .toc .where{display:none}
-}
+@media (max-width:699px){.mkt .stats{display:grid;gap:12px}}
 @media print{
-  .lang{display:none}
-  .page,.feature-body,.cta{break-inside:auto}
-  .brief,.theme,.door,.figure,.loop li,.promo,.glimpse-photo{break-inside:avoid}
-  .band,.promo,.frieze,.pill,.promo .box,.promo .bar{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body,.sec,.band,.frieze,.kpi,.card,.stat,.pill,.chip,.ask,.strip i,.col i,.bar .fill,.dots i,.cycle .n,h2::before{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .top a{display:none}
 }
 </style>
-
-<!-- ============================== ARABIC ============================== -->
-<main class="issue" id="issue-ar" lang="ar" dir="rtl">
-
-<header class="band cover">
-  <div class="grid">
-    <div class="text">
-      <div class="mast">
-        <span class="brand" aria-label="سويتي">
-          <svg viewBox="0 0 48 60" aria-hidden="true"><path d="M4 23a20 20 0 0 1 40 0v29a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="#C2703D"/><circle cx="24" cy="25" r="7" fill="#2B1D14"/><path d="M20.4 29h7.2l2.4 17H18z" fill="#2B1D14"/><path d="m31.5 12 1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z" fill="#E0A33D"/></svg>
-          <b>سويتي</b>
-        </span>
-        <nav class="lang" aria-label="اللغة"><a href="#ar" aria-current="true">العربية</a><a href="#en">English</a></nav>
-      </div>
-      <div class="nameplate">
-        <div class="display title">المفتاح</div>
-        <div class="sub">نشرة سويتي الشهرية للمستثمرين</div>
-      </div>
-      <div class="meta"><span class="pill">العدد <span class="num">1</span></span><span>نوفمبر <span class="num">2026</span> · الرياض</span></div>
-      <h1>أربعة أبواب.. ونظام واحد 🔑</h1>
-      <p class="hook">وش صار في سويتي في نوفمبر؟ 🚪</p>
-    </div>
-    <div class="photo"><img src="img/desk-keys.jpg" alt="مفاتيح على صينية نحاسية أمام نافذة تطل على الرياض وقت الغروب"></div>
+<main class="doc" id="issue-ar" lang="ar" dir="rtl">
+<header class="sec band head" data-slice="1">
+  <div class="top"><span class="brand"><svg viewBox="0 0 48 60" aria-hidden="true"><path d="M4 23a20 20 0 0 1 40 0v29a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="#C2703D"/><circle cx="24" cy="25" r="7" fill="#2B1D14"/><path d="M20.4 29h7.2l2.4 17H18z" fill="#2B1D14"/><path d="m31.5 12 1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z" fill="#E0A33D"/></svg>سويتي</span><a href="#en">English</a></div>
+  <div class="head-grid">
+    <div><div class="disp mast">المفتاح</div><div class="mast-sub">ملخص المستثمرين الشهري</div><span class="pill">العدد 1 · نوفمبر 2026</span></div>
+    <div><h1>نوفمبر بالأرقام</h1><p class="dek">ملخص تنفيذي: المنتج، السوق، والقادم.</p></div>
   </div>
-  <div class="frieze" aria-hidden="true"></div>
 </header>
-
-<section class="page">
-  <div class="wrap intro">
-    <div class="about">
-      <p class="label">وش هذي النشرة؟</p>
-      <p class="big">«المفتاح» نشرة شهرية من سويتي، لمن استثمر معنا ولمن يتابعنا من بعيد 🔑</p>
-      <p>هدفنا؟ تشوف الشركة مثل ما نشوفها: وش بنينا هذا الشهر، وش تعلّمنا من السوق، ووين رايحين. بدون أرقام سرّية، وبدون كلام كبير 🤝</p>
-      <p>ولمن يتعرّف علينا لأول مرة: <strong>سويتي منصة سعودية وخدمات تشغيل للوحدات المفروشة وقصيرة المدى.</strong> نجمع حجوزات الوحدة من مختلف المنصات، ونرتّب تنظيفها وصيانتها، ونعرض دخلها ومصاريفها في مكان واحد، ليتفرّغ المالك لما هو أهم 🏠</p>
-    </div>
-    <nav aria-label="في هذا العدد">
-      <p class="label" style="margin-bottom:10px">في هذا العدد</p>
-      <ul class="toc">
-        <li><a href="#ar-news">أخبار الشهر باختصار 📰</a><span class="where"><span class="num">6</span> أخبار</span></li>
-        <li><a href="#ar-feature">القصة الرئيسية: أربعة أبواب.. ونظام واحد 🚪</a><span class="where">المنتج</span></li>
-        <li><a href="#ar-glimpse">لمحة من تقرير: وش يشغل بال المضيف؟ 📊</a><span class="where">السوق</span></li>
-        <li><a href="#ar-radar">على الرادار: وش جاي في ديسمبر 🎯</a><span class="where">القادم</span></li>
-      </ul>
-    </nav>
-  </div>
-</section>
-
-<section class="page" id="ar-news" style="padding-top:0">
-  <div class="wrap">
-    <div class="sechead"><p class="label">نوفمبر في ست نقاط</p><h2>أخبار الشهر باختصار 📰</h2></div>
-    <div class="briefs">
-      <article class="brief"><span class="label">المنتج</span><h3>أدلّة الاستخدام <span class="num">1.0</span> صارت جاهزة</h3><p>أصدرنا النسخة <span class="num">1.0</span> من أدلّة سويتي لأربع فئات: المضيف، وشركة التنظيف، وعامل النظافة، وفريق سويتي. كل دليل بالعربية والإنجليزية، خطوة بخطوة ومع الصور.</p></article>
-      <article class="brief"><span class="label">الهوية</span><h3>هوية جديدة وملف تعريفي جديد</h3><p>اعتمدنا هوية سويتي البصرية المستوحاة من العمارة النجدية، وأصدرنا الملف التعريفي الجديد للشركة في <span class="num">25</span> صفحة.</p></article>
-      <article class="brief"><span class="label">الشراكات</span><h3>برنامج شركاء الإحالة للوسطاء</h3><p>أطلقنا اتفاقية شراكة الإحالة مع الوسطاء العقاريين: الوسيط يعرّفنا على المالك، وسويتي تتولّى التشغيل من أول يوم.</p></article>
-      <article class="brief"><span class="label">المطوّرون</span><h3>وحدات ما انباعت.. تشتغل</h3><p>بدأنا التواصل مع مطوّرين عقاريين لتشغيل وحداتهم غير المباعة كشقق مفروشة بإيجار قصير أو متوسط المدة، إلى أن تُباع.</p></article>
-      <article class="brief"><span class="label">الحضور</span><h3>متأهلون إلى «سيف <span class="num">2026</span>»</h3><p>تأهّل مشروع سويتي إلى معرض ومسابقة الأمن والابتكار العالمية (سيف) في الرياض، من <span class="num">24</span> إلى <span class="num">26</span> نوفمبر.</p></article>
-      <article class="brief"><span class="label">المحتوى والقياس</span><h3>المحتوى صار له إيقاع</h3><p>يوما تصوير في <span class="num">24</span> و<span class="num">30</span> نوفمبر، وخطة نشر ديسمبر جاهزة لإنستقرام وتيك توك. وربطنا قياس الحملات بالموقع لنعرف من أين يأتي كل تسجيل.</p></article>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="ar-feature">
-  <div class="feature-head">
-    <img src="img/corridor.jpg" alt="ممر فندقي بأبواب خشبية وإضاءة دافئة">
-    <div class="wrap">
-      <div><span class="pill">القصة الرئيسية</span></div>
-      <h2>أربعة أبواب.. ونظام واحد 🚪</h2>
-      <p class="lede">في نوفمبر أصدرنا أدلّة الاستخدام <span class="num">1.0</span> لأربع فئات مختلفة. يبدو خبرًا صغيرًا، لكن وش يعني؟</p>
-    </div>
-  </div>
-  <div class="wrap feature-body">
-    <div class="prose">
-      <p>يعني أن دورة التشغيل في سويتي صار لها طريقة مكتوبة من طرفها إلى طرفها: من لحظة وصول الحجز، إلى وحدة نظيفة وموثّقة بالصور قبل وصول الضيف التالي 📈</p>
-      <h3>ليش أربعة أبواب؟ 🚪</h3>
-      <p>تشغيل الشقة المفروشة ما هو شغل شخص واحد. فيه أربعة أطراف، وكل طرف يدخل سويتي من بابه ويشوف ما يخصّه فقط.</p>
-    </div>
-    <ul class="doors">
-      <li class="door"><h3 class="who">المضيف</h3><p>يربط Airbnb وBooking.com وقاذرن وأي منصة أخرى، ويتابع حجوزاته في تقويم واحد.</p><div class="time"><b class="num">15</b>دقيقة للبدء</div></li>
-      <li class="door"><h3 class="who">شركة التنظيف</h3><p>تنضم، تضيف عمّالها، وترد على المهام التي تصلها وتتابع كل زيارة حتى تكتمل.</p><div class="time"><b class="num">20</b>دقيقة للبدء</div></li>
-      <li class="door"><h3 class="who">عامل النظافة</h3><p>يدخل برقم جواله، يصل للوحدة، يصوّر قبل وبعد، ثم يضغط «إنهاء».</p><div class="time"><b class="num">5</b>دقائق للبدء</div></li>
-      <li class="door"><h3 class="who">فريق سويتي</h3><p>يتابع المضيفين والتقاويم وطلبات التنظيف والمدفوعات من لوحة واحدة.</p><div class="time"><b class="num">30</b>دقيقة للبدء</div></li>
-    </ul>
-    <div class="prose">
-      <h3>كيف تمشي الدورة؟ 🔁</h3>
-      <p>من الحجز إلى التقرير، ست خطوات تمشي لوحدها:</p>
-    </div>
-    <ol class="loop">
-      <li><b>يصل الحجز</b><span>من Airbnb وBooking.com مباشرة، ومن غيرهما عبر iCal.</span></li>
-      <li><b>يتحدّث التقويم</b><span>تتزامن الإتاحة، وتنبيه عند أي تعارض.</span></li>
-      <li><b>يُتابَع الضيف</b><span>المحادثات وتفاصيل الحجز في صندوق واحد.</span></li>
-      <li><b>يبدأ التنظيف</b><span>المغادرة تنشئ زيارة وتُسند لفريق.</span></li>
-      <li><b>تُوثَّق الجاهزية</b><span>صور قبل وبعد وقائمة تحقّق، والأعطال بأولوية.</span></li>
-      <li><b>تكتمل الأرقام</b><span>الإيراد والمصروف في تقارير كل وحدة وقناة.</span></li>
-    </ol>
-    <div class="prose">
-      <h3>وين سويتي الآن؟ 📍</h3>
-      <ul class="facts">
-        <li><b>خمس خدمات في منصة واحدة:</b> إدارة القنوات، إدارة التشغيل، إصدار التراخيص، الصيانة، والتنظيف.</li>
-        <li><b>أربعة نماذج للعمل:</b> اشتراك شهري للقنوات، اشتراك للتنظيف والصيانة، تشغيل كامل مقابل نسبة من الدخل، وعرض مخصّص للشركات فوق <span class="num">50</span> وحدة.</li>
-        <li><b>شركاء على الأرض:</b> نعمل مع جهات ضيافة وإدارة أملاك ومنصات حجز، منها مجموعة أوكتري · عالية هومز، وهوما، وقطون.</li>
-        <li><b>دعم وطني:</b> سويتي من المستفيدين من برامج دعم وزارة الاتصالات وتقنية المعلومات.</li>
-        <li><b>وذكاء اصطناعي:</b> عبر ربط سويتي مع Claude، يسأل المضيف عن حجوزاته وأداء وحداته بلغته 🤖</li>
-      </ul>
-      <h3>وش يعني للمستثمر؟ 💡</h3>
-      <p>نموذج سويتي يجمع البرمجيات والتشغيل الميداني: التقنية تنظّم كل حجز، والفرق تنفّذ على الأرض. والأدلّة المكتوبة تعني أن كل وحدة جديدة، وكل شركة تنظيف جديدة، تدخل بنفس الدورة ونفس الطريقة، بدون ما نعيد اختراعها في كل مرة 🧩</p>
-    </div>
-  </div>
-  <div class="frieze clay" aria-hidden="true"></div>
-</section>
-
-<section class="page">
-  <div class="wrap">
-    <div class="promo">
-      <img src="img/building.jpg" alt="واجهة مبنى سكني حديث وقت الغروب">
-      <div class="copy">
-        <span class="display box">عندك وحدات ما انباعت؟</span>
-        <span class="display box">خلّها تشتغل لك.. لين تنباع 🏢</span>
-        <span class="bar">للمطوّرين العقاريين: نشغّلها كشقق مفروشة بإيجار قصير أو متوسط المدة</span>
-      </div>
-    </div>
-    <p class="promo-note">وتعرف مالك يدير شقته بنفسه؟ يقدر يجرّب المنصة <span class="num">14</span> يومًا مجانًا على <span class="num">suitiee.com</span> 👇</p>
-  </div>
-</section>
-
-<section class="page" id="ar-glimpse" style="padding-top:0">
-  <div class="wrap">
-    <div class="sechead"><p class="label">لمحة من تقرير · تحليل سويتي لنقاشات قروبات المضيفين</p><h2>وش يشغل بال المضيف السعودي؟ 📊</h2></div>
-    <figure class="glimpse-photo"><img src="img/riyadh-night.jpg" alt="مكتب قرب نافذة تطل على أضواء الرياض ليلًا"><figcaption class="display">الساعة <span class="num">5</span> الفجر والجوال يرن</figcaption></figure>
-    <div class="sample"><span class="n num">1,188</span><span>رسالة حلّلناها من قروبات مضيفين سعوديين، بين سبتمبر ونوفمبر <span class="num">2026</span>، وحوّلناها إلى «سلسلة المضيفين» على حساباتنا.</span></div>
-    <div class="themes">
-      <article class="theme"><span class="no num">01</span><h3>الجوال بالليل 🌙</h3><p>رمز الدخول يوصل متأخر، والقفل يعلّق، وما فيه أحد محدّد يرد بعد <span class="num">12</span> الليل.</p></article>
-      <article class="theme"><span class="no num">02</span><h3>تسوى؟ ولا ما تسوى؟ 💰</h3><p>في الشهور الهادية يسأل المضيف: كم يبقى بعد الإيجار والعمولة والتنظيف؟ الرقم اللي في المنصة ما هو الربح.</p></article>
-      <article class="theme"><span class="no num">03</span><h3>«لا تكنسل أي حجز» 📅</h3><p>أكثر نصيحة تتكرر بين المضيفين. والحجز المكرر بين المنصات هو اللي يجيب الكنسلة غالبًا.</p></article>
-      <article class="theme"><span class="no num">04</span><h3>«الحمد لله، مبروك» 🤲</h3><p>اللي يمشي صح يعلّم مثل المشاكل: الضيف اللي يرجع، والتقييم اللي يذكر تفصيل، واليوم اللي تغطّي فيه الشقة إيجارها.</p></article>
-    </div>
-    <div class="sechead" style="margin:38px 0 0"><h3 style="font-size:1.5rem">والسوق بالأرقام 📈</h3></div>
-    <div class="market">
-      <div class="figure"><span class="n num">+22.7%</span><p>نمو مرافق الضيافة السياحية المرخّصة في المملكة في الربع الأول <span class="num">2026</span>، مقارنة بالفترة نفسها من العام السابق.</p><small>المصدر: الهيئة العامة للإحصاء</small></div>
-      <div class="figure"><span class="n num">46.5%</span><p>إشغال الشقق المخدومة ومرافق الضيافة الأخرى في الربع الثاني <span class="num">2026</span>، مقابل <span class="num">50.2%</span> قبل سنة.</p><small>المصدر: الهيئة العامة للإحصاء، نقلًا عن «أرقام»</small></div>
-    </div>
-    <div class="takeaway">
-      <p class="label">وش نستفيد؟ 🎯</p>
-      <p>المعروض المرخّص يكبر، وأكثر من نصف الليالي فاضية. يعني الفرق بين وحدة ووحدة صار في التشغيل. وكل همّ من هموم المضيفين الأربعة له مقابل مباشر في سويتي: التقويم الموحّد وتنبيه التعارض، ومتابعة الضيوف، والتقارير المالية لكل وحدة وقناة. خارطة المنتج تمشي على كلام المضيفين أنفسهم، مو على افتراضاتنا.</p>
-    </div>
-  </div>
-</section>
-
-<section class="page" id="ar-radar" style="padding-top:0">
-  <div class="wrap">
-    <div class="sechead"><p class="label">ديسمبر <span class="num">2026</span></p><h2>على الرادار 🎯</h2></div>
-    <ul class="radar">
-      <li><span>نشر منتظم على إنستقرام وتيك توك، يبدأ <span class="num">1</span> ديسمبر</span><span class="chip go">جاهز</span></li>
-      <li><span>أتمتة رسالة الدخول مع الأقفال الذكية</span><span class="chip wip">قيد الاختبار</span></li>
-      <li><span>توسيع برنامج شركاء الإحالة مع الوسطاء العقاريين</span><span class="chip on">مستمر</span></li>
-      <li><span>محادثات مع مطوّرين ومشغّلين خارج الرياض</span><span class="chip on">مستمر</span></li>
-      <li><span>العدد الثاني من «المفتاح»</span><span class="chip on">مطلع يناير</span></li>
-    </ul>
-  </div>
-</section>
-
-<footer class="band">
-  <div class="closing">
-    <img src="img/majlis.jpg" alt="مجلس بكنبة فاتحة ودلّة قهوة وتمر على طاولة خشبية">
-    <div class="wrap">
-      <p class="label">خاتمة</p>
-      <p class="display">أكثر نصيحة تتكرر بين المضيفين: «لا تكنسل أي حجز».</p>
-      <p>ونصيحتنا لك: لا تكنسل متابعتك لنا 😄 القهوة جاهزة، ونشوفك في العدد القادم ☕</p>
-    </div>
-  </div>
-  <div class="wrap cta">
-    <div class="row">
-      <div><h3>♥️ استمتعت بالنشرة؟</h3><p>شاركها مع من يهمّه قطاع الضيافة والتقنية العقارية في المملكة.</p></div>
-      <div><h3>تبي تعرف أكثر؟</h3><p>يسعدنا نرتّب مكالمة تعريفية ونجاوب على أسئلتك.</p><div class="contact"><span>info@suitiee.com</span><span>suitiee.com</span></div></div>
-    </div>
-    <p class="fine">هذه النشرة للتعريف بمستجدات سويتي، ولا تتضمن معلومات مالية أو سرّية، ولا تُعد عرضًا أو دعوة للاستثمار. © <span class="num">2026</span> شركة سويتي مانجمنت · الرياض</p>
-  </div>
-</footer>
+<div class="frieze" aria-hidden="true" data-slice="1b"></div>
+<section class="sec" data-slice="2"><h2>الشهر في ستة أرقام</h2><ul class="kpis"><li class="kpi"><span class="n">8</span><b>أدلّة استخدام</b><span class="s">4 فئات × لغتان</span></li><li class="kpi"><span class="n">1,188</span><b>رسالة مضيفين حلّلناها</b><span class="s">سبتمبر – نوفمبر</span></li><li class="kpi"><span class="n">3</span><b>أيام في معرض «سيف 2026»</b><span class="s"><span class='ltr'>24–26</span> نوفمبر · الرياض</span></li><li class="kpi"><span class="n">5</span><b>مقاطع جاهزة لديسمبر</b><span class="s">من يومي تصوير</span></li><li class="kpi"><span class="n">25</span><b>صفحة في الملف التعريفي</b><span class="s">مع الهوية المعتمدة</span></li><li class="kpi"><span class="n">2</span><b>مسارات نمو جديدة</b><span class="s">الوسطاء والمطوّرون</span></li></ul></section>
+<div class="two-wrap sec" data-slice="3"><div class="two">
+  <div><h2>نوفمبر على خط واحد</h2><div class="strip" role="img" aria-label="نوفمبر 2026"><i class="" title="1"></i><i class="" title="2"></i><i class="" title="3"></i><i class="" title="4"></i><i class="" title="5"></i><i class="" title="6"></i><i class="" title="7"></i><i class="" title="8"></i><i class="" title="9"></i><i class="" title="10"></i><i class="on" title="11"></i><i class="on" title="12"></i><i class="" title="13"></i><i class="" title="14"></i><i class="" title="15"></i><i class="" title="16"></i><i class="" title="17"></i><i class="" title="18"></i><i class="" title="19"></i><i class="" title="20"></i><i class="" title="21"></i><i class="" title="22"></i><i class="" title="23"></i><i class="on" title="24"></i><i class="on" title="25"></i><i class="on" title="26"></i><i class="on" title="27"></i><i class="" title="28"></i><i class="" title="29"></i><i class="on" title="30"></i></div>
+    <div class="strip-ax"><span>1</span><span>نوفمبر 2026</span><span>30</span></div><ul class="tl" style="grid-template-columns:1fr"><li><span class="n">11</span><span>اعتماد الهوية البصرية</span></li><li><span class="n">11</span><span>اتفاقية إحالة الوسطاء</span></li><li><span class="n">12</span><span>التأهّل لمعرض «سيف 2026»</span></li><li><span class="n">24–26</span><span>معرض «سيف 2026»</span></li><li><span class="n">24 · 30</span><span>يوما التصوير</span></li><li><span class="n">26</span><span>أدلّة الاستخدام 1.0</span></li><li><span class="n">27</span><span>الملف التعريفي الجديد</span></li></ul></div>
+  <div class="card" style="margin-top:0"><h2>المنتج: دقائق للبدء</h2><p class="sub">من أدلّة الاستخدام 1.0 · بالعربية والإنجليزية</p><div class="bars"><div class="bar" title="عامل النظافة: 5 دقيقة"><span class="lab">عامل النظافة</span><span class="trk"><span class="fill" style="width:13.0%"></span><span class="val"><span class="n">5</span> دقيقة</span></span></div><div class="bar" title="المضيف: 15 دقيقة"><span class="lab">المضيف</span><span class="trk"><span class="fill" style="width:39.0%"></span><span class="val"><span class="n">15</span> دقيقة</span></span></div><div class="bar" title="شركة التنظيف: 20 دقيقة"><span class="lab">شركة التنظيف</span><span class="trk"><span class="fill" style="width:52.0%"></span><span class="val"><span class="n">20</span> دقيقة</span></span></div><div class="bar" title="فريق سويتي: 30 دقيقة"><span class="lab">فريق سويتي</span><span class="trk"><span class="fill" style="width:78.0%"></span><span class="val"><span class="n">30</span> دقيقة</span></span></div></div>
+    <p class="cycle-t">دورة التشغيل</p><ol class="cycle" style="grid-template-columns:repeat(3,minmax(0,1fr))"><li><span class="n">1</span>حجز</li><li><span class="n">2</span>تقويم</li><li><span class="n">3</span>ضيف</li><li><span class="n">4</span>تنظيف</li><li><span class="n">5</span>توثيق</li><li><span class="n">6</span>تقرير</li></ol></div>
+</div></div>
+<section class="sec band p2" data-slice="4"><h2>سويتي في خمسة أرقام</h2><ul class="glance"><li><span class="n">5</span><span>خدمات في منصة واحدة</span></li><li><span class="n">4</span><span>نماذج عمل</span></li><li><span class="n">3</span><span>شركاء تشغيل</span></li><li><span class="n">2</span><span>ربط مباشر: Airbnb و Booking.com</span></li><li><span class="n">14</span><span>يوم تجربة مجانية</span></li></ul><p class="partners">أوكتري · عالية هومز  |  هوما  |  قطون</p></section>
+<section class="sec" data-slice="5"><h2>السوق</h2><div class="mkt">
+  <div class="stats"><div class="stat"><span class="n">+22.7%</span><b>مرافق ضيافة مرخّصة</b><span>الربع الأول 2026، مقارنة بالعام السابق</span></div><div class="stat"><span class="n">197</span><b>ريال · متوسط السعر اليومي للشقق المخدومة</b><span>الربع الثاني 2026 <span class='ltr'>(−2.1%)</span></span></div></div>
+  <div class="card chart"><h3>نسبة الإشغال · الربع الثاني</h3>
+    <div class="legend"><span><i style="background:var(--s2)"></i>2025</span><span><i style="background:var(--s1)"></i>2026</span></div>
+    <div class="plot"><div class="grp"><div class="col" title="الفنادق 2025: 53.2%"><span class="v">53.2%</span><i style="height:133px;background:var(--s2)"></i></div><div class="col" title="الفنادق 2026: 51.0%"><span class="v">51.0%</span><i style="height:128px;background:var(--s1)"></i></div></div><div class="grp"><div class="col" title="الشقق المخدومة 2025: 50.2%"><span class="v">50.2%</span><i style="height:126px;background:var(--s2)"></i></div><div class="col" title="الشقق المخدومة 2026: 46.5%"><span class="v">46.5%</span><i style="height:116px;background:var(--s1)"></i></div></div></div><div class="xlab"><span>الفنادق</span><span>الشقق المخدومة</span></div></div>
+  </div><p class="take">المعروض يزيد والإشغال ينزل. الفرق صار في التشغيل.</p><p class="src">المصدر: الهيئة العامة للإحصاء. أرقام الربع الثاني نقلًا عن «أرقام».</p></section>
+<section class="sec" data-slice="6" style="padding-top:6px"><h2>صوت المضيف</h2>
+  <div class="hstat"><span class="n">1,188</span><span>رسالة من قروبات المضيفين · 3 أشهر</span></div>
+  <ol class="hosts"><li><span class="n">1</span><b>الجوال بالليل</b><span>رمز الدخول والقفل بعد منتصف الليل</span></li><li><span class="n">2</span><b>«تسوى ولا ما تسوى؟»</b><span>كم يبقى بعد الإيجار والعمولة</span></li><li><span class="n">3</span><b>«لا تكنسل أي حجز»</b><span>الحجز المكرر بين المنصات</span></li><li><span class="n">4</span><b>اللي يمشي صح</b><span>الضيف اللي يرجع</span></li></ol>
+  <div class="meter"><span class="dots" aria-hidden="true"><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span><span>3 من 4 لها حل مباشر في المنصة</span></div></section>
+<div class="frieze" aria-hidden="true" data-slice="7a" style="transform:scaleY(-1)"></div>
+<footer class="sec band" data-slice="7"><h2>ديسمبر</h2><ul class="dec"><li><span>نشر منتظم على إنستقرام وتيك توك</span><span class="chip go">يبدأ 1 ديسمبر</span></li><li><span>رسالة الدخول التلقائية مع الأقفال الذكية</span><span class="chip wip">قيد الاختبار</span></li><li><span>الوسطاء والمطوّرون، داخل الرياض وخارجها</span><span class="chip on">مستمر</span></li></ul>
+  <div class="ask"><small>طلب واحد</small><p class="disp">عرّفونا على مالك، أو مطوّر، أو وسيط عقاري.</p></div>
+  <div class="close"><span>خالد العقيل · سويتي</span><span class="c">info@suitiee.com · suitiee.com</span></div>
+  <p class="fine">للتعريف بمستجدات سويتي. لا يتضمن معلومات مالية أو سرّية، ولا يُعد عرضًا أو دعوة للاستثمار. شركة سويتي مانجمنت · الرياض</p></footer>
 </main>
-
-<!-- ============================== ENGLISH ============================== -->
-<main class="issue" id="issue-en" lang="en" dir="ltr" hidden>
-
-<header class="band cover">
-  <div class="grid">
-    <div class="text">
-      <div class="mast">
-        <span class="brand" aria-label="Suitiee">
-          <svg viewBox="0 0 48 60" aria-hidden="true"><path d="M4 23a20 20 0 0 1 40 0v29a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="#C2703D"/><circle cx="24" cy="25" r="7" fill="#2B1D14"/><path d="M20.4 29h7.2l2.4 17H18z" fill="#2B1D14"/><path d="m31.5 12 1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z" fill="#E0A33D"/></svg>
-          <b>Suitiee</b>
-        </span>
-        <nav class="lang" aria-label="Language"><a href="#ar">العربية</a><a href="#en" aria-current="true">English</a></nav>
-      </div>
-      <div class="nameplate">
-        <div class="display title">The Key</div>
-        <div class="sub">Suitiee’s monthly letter to investors</div>
-      </div>
-      <div class="meta"><span class="pill">No. 1</span><span>November 2026 · Riyadh</span></div>
-      <h1>Four doors. One system. 🔑</h1>
-      <p class="hook">What happened at Suitiee in November? 🚪</p>
-    </div>
-    <div class="photo"><img src="img/desk-keys.jpg" alt="Keys on a brass tray by a window over Riyadh at sunset"></div>
+<main class="doc" id="issue-en" lang="en" dir="ltr" hidden>
+<header class="sec band head" data-slice="1">
+  <div class="top"><span class="brand"><svg viewBox="0 0 48 60" aria-hidden="true"><path d="M4 23a20 20 0 0 1 40 0v29a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="#C2703D"/><circle cx="24" cy="25" r="7" fill="#2B1D14"/><path d="M20.4 29h7.2l2.4 17H18z" fill="#2B1D14"/><path d="m31.5 12 1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z" fill="#E0A33D"/></svg>Suitiee</span><a href="#ar">العربية</a></div>
+  <div class="head-grid">
+    <div><div class="disp mast">The Key</div><div class="mast-sub">Monthly investor summary</div><span class="pill">No. 1 · November 2026</span></div>
+    <div><h1>November in numbers</h1><p class="dek">Executive summary: product, market, and what is next.</p></div>
   </div>
-  <div class="frieze" aria-hidden="true"></div>
 </header>
-
-<section class="page">
-  <div class="wrap intro">
-    <div class="about">
-      <p class="label">What is this letter?</p>
-      <p class="big">The Key is a monthly letter from Suitiee, for the people who invested with us and the people watching from a distance. 🔑</p>
-      <p>The aim is simple: you see the company the way we see it. What we built this month, what the market taught us, and where we are heading. No confidential numbers and no big talk. 🤝</p>
-      <p>If we are new to you: <strong>Suitiee is a Saudi platform and operating service for furnished and short-term rental units.</strong> We bring a unit’s bookings together from every channel, arrange its cleaning and maintenance, and show its income and costs in one place, so the owner can focus on what matters. 🏠</p>
-    </div>
-    <nav aria-label="In this issue">
-      <p class="label" style="margin-bottom:10px">In this issue</p>
-      <ul class="toc">
-        <li><a href="#en-news">The month in brief 📰</a><span class="where">6 stories</span></li>
-        <li><a href="#en-feature">Cover story: Four doors, one system 🚪</a><span class="where">Product</span></li>
-        <li><a href="#en-glimpse">Report glimpse: what keeps hosts up? 📊</a><span class="where">Market</span></li>
-        <li><a href="#en-radar">On the radar: December 🎯</a><span class="where">Next</span></li>
-      </ul>
-    </nav>
-  </div>
-</section>
-
-<section class="page" id="en-news" style="padding-top:0">
-  <div class="wrap">
-    <div class="sechead"><p class="label">November in six points</p><h2>The month in brief 📰</h2></div>
-    <div class="briefs">
-      <article class="brief"><span class="label">Product</span><h3>User guides reach 1.0</h3><p>We released version 1.0 of the Suitiee guides for four audiences: hosts, cleaning companies, cleaners and our own team. Each one comes in Arabic and English, step by step, with pictures.</p></article>
-      <article class="brief"><span class="label">Brand</span><h3>A new identity and a new profile</h3><p>We approved Suitiee’s visual identity, drawn from Najdi architecture, and published a new 25-page company profile.</p></article>
-      <article class="brief"><span class="label">Partnerships</span><h3>A referral program for brokers</h3><p>We launched a referral partnership agreement for property brokers. The broker introduces the owner, and Suitiee runs the unit from day one.</p></article>
-      <article class="brief"><span class="label">Developers</span><h3>Unsold units, put to work</h3><p>We began talking with property developers about running their unsold units as furnished short- and mid-term rentals until they sell.</p></article>
-      <article class="brief"><span class="label">Events</span><h3>Qualified for SAIF 2026</h3><p>Suitiee’s project qualified for the Global Security &amp; Innovation Fair (SAIF) in Riyadh, held 24 to 26 November.</p></article>
-      <article class="brief"><span class="label">Content &amp; measurement</span><h3>Content found its rhythm</h3><p>Two shoot days on 24 and 30 November, and a December posting plan ready for Instagram and TikTok. Campaign tracking is now wired into the site, so we know where each sign-up comes from.</p></article>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="en-feature">
-  <div class="feature-head">
-    <img src="img/corridor.jpg" alt="A hotel corridor with wooden doors and warm light">
-    <div class="wrap">
-      <div><span class="pill">Cover story</span></div>
-      <h2>Four doors. One system. 🚪</h2>
-      <p class="lede">In November we released version 1.0 of our user guides for four different audiences. It sounds like small news. What does it mean?</p>
-    </div>
-  </div>
-  <div class="wrap feature-body">
-    <div class="prose">
-      <p>It means the Suitiee operating cycle now has a written method from end to end: from the moment a booking arrives to a unit that is clean and photographed before the next guest walks in. 📈</p>
-      <h3>Why four doors? 🚪</h3>
-      <p>Running a furnished apartment is never one person’s job. Four parties are involved, and each one enters Suitiee through its own door and sees only what it needs.</p>
-    </div>
-    <ul class="doors">
-      <li class="door"><h3 class="who">The host</h3><p>Connects Airbnb, Booking.com, Gathern and any other site, and follows every booking in one calendar.</p><div class="time"><b class="num">15</b>minutes to start</div></li>
-      <li class="door"><h3 class="who">The cleaning company</h3><p>Joins, adds its cleaners, answers the jobs it receives and follows each visit to the end.</p><div class="time"><b class="num">20</b>minutes to start</div></li>
-      <li class="door"><h3 class="who">The cleaner</h3><p>Signs in with a phone number, finds the unit, takes before and after photos, then presses Finish.</p><div class="time"><b class="num">5</b>minutes to start</div></li>
-      <li class="door"><h3 class="who">The Suitiee team</h3><p>Follows hosts, calendars, cleaning requests and payments from one panel.</p><div class="time"><b class="num">30</b>minutes to start</div></li>
-    </ul>
-    <div class="prose">
-      <h3>How does the cycle run? 🔁</h3>
-      <p>From booking to report, six steps that run on their own:</p>
-    </div>
-    <ol class="loop">
-      <li><b>The booking arrives</b><span>Directly from Airbnb and Booking.com, and from other sites by iCal.</span></li>
-      <li><b>The calendar updates</b><span>Availability syncs, with an alert on any conflict.</span></li>
-      <li><b>The guest is looked after</b><span>Conversations and booking details in one inbox.</span></li>
-      <li><b>Cleaning starts</b><span>Checkout creates a visit and assigns it to a team.</span></li>
-      <li><b>Readiness is proven</b><span>Before and after photos, a checklist, and faults by priority.</span></li>
-      <li><b>The numbers close</b><span>Income and cost in reports for each unit and channel.</span></li>
-    </ol>
-    <div class="prose">
-      <h3>Where is Suitiee today? 📍</h3>
-      <ul class="facts">
-        <li><b>Five services on one platform:</b> channel management, operations management, licensing, maintenance and cleaning.</li>
-        <li><b>Four ways to work with us:</b> a monthly subscription for channels, a subscription for cleaning and maintenance, full operation for a share of income, and a custom offer for companies above 50 units.</li>
-        <li><b>Partners on the ground:</b> we work with hospitality groups, property managers and booking platforms, including Oaktree Group · Aliya Homes, HOMA and Qotoon.</li>
-        <li><b>National support:</b> Suitiee is a beneficiary of the Ministry of Communications and Information Technology’s support programs.</li>
-        <li><b>And AI:</b> with Suitiee connected to Claude, a host can ask about bookings and unit performance in plain language. 🤖</li>
-      </ul>
-      <h3>What does it mean for an investor? 💡</h3>
-      <p>Suitiee’s model joins software with field operations: the technology organises every booking, and teams deliver on the ground. Written guides mean every new unit, and every new cleaning company, enters through the same cycle and the same method, without reinventing it each time. 🧩</p>
-    </div>
-  </div>
-  <div class="frieze clay" aria-hidden="true"></div>
-</section>
-
-<section class="page">
-  <div class="wrap">
-    <div class="promo">
-      <img src="img/building.jpg" alt="A modern residential building at dusk">
-      <div class="copy">
-        <span class="display box">Units that haven’t sold?</span>
-        <span class="display box">Let them earn until they do. 🏢</span>
-        <span class="bar">For property developers: we run them as furnished short- and mid-term rentals</span>
-      </div>
-    </div>
-    <p class="promo-note">Know an owner who manages an apartment alone? The platform is free to try for 14 days at suitiee.com 👇</p>
-  </div>
-</section>
-
-<section class="page" id="en-glimpse" style="padding-top:0">
-  <div class="wrap">
-    <div class="sechead"><p class="label">Report glimpse · Suitiee’s analysis of Saudi host groups</p><h2>What keeps a Saudi host up at night? 📊</h2></div>
-    <figure class="glimpse-photo"><img src="img/riyadh-night.jpg" alt="A desk by a window over the lights of Riyadh at night"><figcaption class="display">5 a.m. and the phone rings</figcaption></figure>
-    <div class="sample"><span class="n num">1,188</span><span>messages from Saudi host groups, September to November 2026, analysed and turned into our Host Series on social media.</span></div>
-    <div class="themes">
-      <article class="theme"><span class="no num">01</span><h3>The phone at night 🌙</h3><p>The entry code arrives late, the lock jams, and nobody is named to answer after midnight.</p></article>
-      <article class="theme"><span class="no num">02</span><h3>Is it worth it? 💰</h3><p>In quiet months hosts ask what is left after rent, commission and cleaning. The number the platform shows is not the profit.</p></article>
-      <article class="theme"><span class="no num">03</span><h3>“Never cancel a booking” 📅</h3><p>The advice hosts repeat most. And double bookings across platforms are what usually force a cancellation.</p></article>
-      <article class="theme"><span class="no num">04</span><h3>“Alhamdulillah, mabrook” 🤲</h3><p>What goes right teaches as much as what goes wrong: the guest who returns, the review that names a detail, the day the unit covers its rent.</p></article>
-    </div>
-    <div class="sechead" style="margin:38px 0 0"><h3 style="font-size:1.6rem">And the market in numbers 📈</h3></div>
-    <div class="market">
-      <div class="figure"><span class="n num">+22.7%</span><p>Growth in licensed tourism hospitality facilities in the Kingdom in Q1 2026, year on year.</p><small>Source: General Authority for Statistics (GASTAT)</small></div>
-      <div class="figure"><span class="n num">46.5%</span><p>Occupancy of serviced apartments and other hospitality facilities in Q2 2026, against 50.2% a year earlier.</p><small>Source: GASTAT, as reported by Argaam</small></div>
-    </div>
-    <div class="takeaway">
-      <p class="label">What do we take from it? 🎯</p>
-      <p>Licensed supply is growing and more than half of all nights go empty, so the gap between one unit and the next is now decided by how it is run. Each of the four host worries maps to something Suitiee already does: the unified calendar and conflict alerts, guest follow-up, and financial reports for each unit and channel. The roadmap follows what hosts say themselves.</p>
-    </div>
-  </div>
-</section>
-
-<section class="page" id="en-radar" style="padding-top:0">
-  <div class="wrap">
-    <div class="sechead"><p class="label">December 2026</p><h2>On the radar 🎯</h2></div>
-    <ul class="radar">
-      <li><span>Regular posting on Instagram and TikTok, starting 1 December</span><span class="chip go">Ready</span></li>
-      <li><span>Automated check-in messages with smart locks</span><span class="chip wip">In testing</span></li>
-      <li><span>Growing the referral program with property brokers</span><span class="chip on">Ongoing</span></li>
-      <li><span>Conversations with developers and operators outside Riyadh</span><span class="chip on">Ongoing</span></li>
-      <li><span>Issue No. 2 of The Key</span><span class="chip on">Early January</span></li>
-    </ul>
-  </div>
-</section>
-
-<footer class="band">
-  <div class="closing">
-    <img src="img/majlis.jpg" alt="A majlis with a light sofa, a coffee pot and dates on a wooden table">
-    <div class="wrap">
-      <p class="label">Closing note</p>
-      <p class="display">The advice hosts repeat most: “Never cancel a booking.”</p>
-      <p>Ours to you: don’t cancel on us either. 😄 The coffee is ready, and we will see you in the next issue. ☕</p>
-    </div>
-  </div>
-  <div class="wrap cta">
-    <div class="row">
-      <div><h3>♥️ Enjoyed the letter?</h3><p>Pass it on to someone who cares about hospitality and property technology in the Kingdom.</p></div>
-      <div><h3>Want to know more?</h3><p>We are glad to set up an introductory call and answer your questions.</p><div class="contact"><span>info@suitiee.com</span><span>suitiee.com</span></div></div>
-    </div>
-    <p class="fine">This letter shares Suitiee’s news. It contains no financial or confidential information and is not an offer or invitation to invest. © 2026 Suitiee Management Company · Riyadh</p>
-  </div>
-</footer>
+<div class="frieze" aria-hidden="true" data-slice="1b"></div>
+<section class="sec" data-slice="2"><h2>The month in six numbers</h2><ul class="kpis"><li class="kpi"><span class="n">8</span><b>user guides</b><span class="s">4 audiences × 2 languages</span></li><li class="kpi"><span class="n">1,188</span><b>host messages analysed</b><span class="s">September – November</span></li><li class="kpi"><span class="n">3</span><b>days at SAIF 2026</b><span class="s">24–26 November · Riyadh</span></li><li class="kpi"><span class="n">5</span><b>reels ready for December</b><span class="s">from two shoot days</span></li><li class="kpi"><span class="n">25</span><b>pages in the new profile</b><span class="s">with the approved identity</span></li><li class="kpi"><span class="n">2</span><b>new growth tracks</b><span class="s">brokers and developers</span></li></ul></section>
+<div class="two-wrap sec" data-slice="3"><div class="two">
+  <div><h2>November on one line</h2><div class="strip" role="img" aria-label="November 2026"><i class="" title="1"></i><i class="" title="2"></i><i class="" title="3"></i><i class="" title="4"></i><i class="" title="5"></i><i class="" title="6"></i><i class="" title="7"></i><i class="" title="8"></i><i class="" title="9"></i><i class="" title="10"></i><i class="on" title="11"></i><i class="on" title="12"></i><i class="" title="13"></i><i class="" title="14"></i><i class="" title="15"></i><i class="" title="16"></i><i class="" title="17"></i><i class="" title="18"></i><i class="" title="19"></i><i class="" title="20"></i><i class="" title="21"></i><i class="" title="22"></i><i class="" title="23"></i><i class="on" title="24"></i><i class="on" title="25"></i><i class="on" title="26"></i><i class="on" title="27"></i><i class="" title="28"></i><i class="" title="29"></i><i class="on" title="30"></i></div>
+    <div class="strip-ax"><span>1</span><span>November 2026</span><span>30</span></div><ul class="tl" style="grid-template-columns:1fr"><li><span class="n">11</span><span>Visual identity approved</span></li><li><span class="n">11</span><span>Broker referral agreement</span></li><li><span class="n">12</span><span>Qualified for SAIF 2026</span></li><li><span class="n">24–26</span><span>SAIF 2026 fair</span></li><li><span class="n">24 · 30</span><span>Two shoot days</span></li><li><span class="n">26</span><span>User guides 1.0</span></li><li><span class="n">27</span><span>New company profile</span></li></ul></div>
+  <div class="card" style="margin-top:0"><h2>Product: minutes to start</h2><p class="sub">From the 1.0 user guides · Arabic and English</p><div class="bars"><div class="bar" title="Cleaner: 5 min"><span class="lab">Cleaner</span><span class="trk"><span class="fill" style="width:13.0%"></span><span class="val"><span class="n">5</span> min</span></span></div><div class="bar" title="Host: 15 min"><span class="lab">Host</span><span class="trk"><span class="fill" style="width:39.0%"></span><span class="val"><span class="n">15</span> min</span></span></div><div class="bar" title="Cleaning company: 20 min"><span class="lab">Cleaning company</span><span class="trk"><span class="fill" style="width:52.0%"></span><span class="val"><span class="n">20</span> min</span></span></div><div class="bar" title="Suitiee team: 30 min"><span class="lab">Suitiee team</span><span class="trk"><span class="fill" style="width:78.0%"></span><span class="val"><span class="n">30</span> min</span></span></div></div>
+    <p class="cycle-t">The operating cycle</p><ol class="cycle" style="grid-template-columns:repeat(3,minmax(0,1fr))"><li><span class="n">1</span>Booking</li><li><span class="n">2</span>Calendar</li><li><span class="n">3</span>Guest</li><li><span class="n">4</span>Cleaning</li><li><span class="n">5</span>Proof</li><li><span class="n">6</span>Report</li></ol></div>
+</div></div>
+<section class="sec band p2" data-slice="4"><h2>Suitiee in five numbers</h2><ul class="glance"><li><span class="n">5</span><span>services on one platform</span></li><li><span class="n">4</span><span>ways to work with us</span></li><li><span class="n">3</span><span>operating partners</span></li><li><span class="n">2</span><span>direct links: Airbnb and Booking.com</span></li><li><span class="n">14</span><span>day free trial</span></li></ul><p class="partners">Oaktree · Aliya Homes  |  HOMA  |  Qotoon</p></section>
+<section class="sec" data-slice="5"><h2>The market</h2><div class="mkt">
+  <div class="stats"><div class="stat"><span class="n">+22.7%</span><b>licensed hospitality facilities</b><span>Q1 2026, year on year</span></div><div class="stat"><span class="n">197</span><b>SAR · average daily rate, serviced apartments</b><span>Q2 2026 (−2.1%)</span></div></div>
+  <div class="card chart"><h3>Occupancy rate · second quarter</h3>
+    <div class="legend"><span><i style="background:var(--s2)"></i>2025</span><span><i style="background:var(--s1)"></i>2026</span></div>
+    <div class="plot"><div class="grp"><div class="col" title="Hotels 2025: 53.2%"><span class="v">53.2%</span><i style="height:133px;background:var(--s2)"></i></div><div class="col" title="Hotels 2026: 51.0%"><span class="v">51.0%</span><i style="height:128px;background:var(--s1)"></i></div></div><div class="grp"><div class="col" title="Serviced apartments 2025: 50.2%"><span class="v">50.2%</span><i style="height:126px;background:var(--s2)"></i></div><div class="col" title="Serviced apartments 2026: 46.5%"><span class="v">46.5%</span><i style="height:116px;background:var(--s1)"></i></div></div></div><div class="xlab"><span>Hotels</span><span>Serviced apartments</span></div></div>
+  </div><p class="take">Supply is rising and occupancy is falling. Operations now make the difference.</p><p class="src">Source: General Authority for Statistics. Q2 figures as reported by Argaam.</p></section>
+<section class="sec" data-slice="6" style="padding-top:6px"><h2>The host’s voice</h2>
+  <div class="hstat"><span class="n">1,188</span><span>messages from host groups · 3 months</span></div>
+  <ol class="hosts"><li><span class="n">1</span><b>The phone at night</b><span>door codes and locks after midnight</span></li><li><span class="n">2</span><b>“Is it worth it?”</b><span>what is left after rent and commission</span></li><li><span class="n">3</span><b>“Never cancel a booking”</b><span>double bookings across platforms</span></li><li><span class="n">4</span><b>What goes right</b><span>the guest who comes back</span></li></ol>
+  <div class="meter"><span class="dots" aria-hidden="true"><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span><span>3 of 4 have a direct answer in the platform</span></div></section>
+<div class="frieze" aria-hidden="true" data-slice="7a" style="transform:scaleY(-1)"></div>
+<footer class="sec band" data-slice="7"><h2>December</h2><ul class="dec"><li><span>Regular posting on Instagram and TikTok</span><span class="chip go">Starts 1 December</span></li><li><span>Automatic check-in messages with smart locks</span><span class="chip wip">In testing</span></li><li><span>Brokers and developers, in Riyadh and beyond</span><span class="chip on">Ongoing</span></li></ul>
+  <div class="ask"><small>One request</small><p class="disp">Introduce us to an owner, a developer or a property broker.</p></div>
+  <div class="close"><span>Khalid Alaqeel · Suitiee</span><span class="c">info@suitiee.com · suitiee.com</span></div>
+  <p class="fine">Shares Suitiee’s news. Contains no financial or confidential information and is not an offer or invitation to invest. Suitiee Management Company · Riyadh</p></footer>
 </main>
-
 <script>
 (function(){
   var ar=document.getElementById('issue-ar'), en=document.getElementById('issue-en');
-  function show(){
-    var h=(location.hash||'').replace('#','');
-    var wantEn = h==='en' || h.indexOf('en-')===0;
-    en.hidden=!wantEn; ar.hidden=wantEn;
-    document.documentElement.lang = wantEn?'en':'ar';
-    if(h && h!=='en' && h!=='ar'){var t=document.getElementById(h); if(t) t.scrollIntoView();}
-    else if(h==='en'||h==='ar'){window.scrollTo(0,0);}
-  }
-  window.addEventListener('hashchange',show);
-  show();
+  function show(){var e=(location.hash||'')==='#en'; en.hidden=!e; ar.hidden=e; document.documentElement.lang=e?'en':'ar'; window.scrollTo(0,0);}
+  window.addEventListener('hashchange',show); show();
 })();
 </script>
