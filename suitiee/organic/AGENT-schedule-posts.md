@@ -14,7 +14,7 @@ You are scheduling Suitiee's organic content plan in Khalid's own browser, where
 ## Hard rules
 1. Never type, ask for, or save a password or 2FA code. If a login, 2FA, or "confirm it's you" screen appears, stop and ask Khalid to complete it, then continue.
 2. Don't accept new terms, connect new apps, or change account settings.
-3. Use the files and captions EXACTLY as listed in suitiee/organic/schedule.md (Khalid can paste the file if you can't open it). Copy each caption verbatim from the post's caption.txt in its Drive folder. Don't rewrite captions, don't add hashtags.
+3. Use the files and captions EXACTLY as listed in suitiee/organic/schedule.md (Khalid can paste the file if you can't open it). Copy each caption verbatim from schedule.md ("الكابشنات" section) or the post's caption.txt, but NEVER post a line starting with "ملاحظة" (internal notes). Don't rewrite captions, don't add hashtags. Each post has one caption; use it on both IG and TikTok.
 4. Skip any row marked HOLD in schedule.md (Khalid's reels A/B until filmed, and anything "needs Khalid OK"). List them in the report.
 5. Time zone: set/confirm Asia/Riyadh (GMT+3) in both tools. Every post goes out at the time in schedule.md (default 20:00 Riyadh).
 6. Before scheduling anything, open the @suitiee.sa grid in Meta Business Suite (Content → Published) and TikTok profile, and check the post isn't already published or scheduled. If it is, skip it and note it. These 4 reels are already live on IG and are NOT plan slots, so leave them: 2 Dec "عندك ٣ شقق أو أكثر وما عليها طلب؟", 2 Dec "«لا تكنسل أي حجز»", 3 Dec "ضيف يراسلك الساعة ٣ الفجر", 8 Dec "أشغّلها بنفسي ولا أعطيها شركة؟".
@@ -33,7 +33,7 @@ After each one, open Planner and confirm it shows on the right date/time with th
 
 ## Part 2: TikTok in TikTok Studio
 For each row where Platforms includes TT (reels only):
-- Upload the same mp4, paste the TikTok caption (the caption.txt has an IG and TikTok part; if only one, use it), Who can watch: Everyone, comments ON, "Schedule" ON, set date + time (Riyadh).
+- Upload the same mp4, paste the same caption, Who can watch: Everyone, comments ON, "Schedule" ON, set date + time (Riyadh).
 - TikTok only lets you schedule a limited window ahead (it shows the max date in the picker, typically 10 days). Schedule every row that fits now. For rows beyond the window, list them under "TikTok batch 2" with the date they become schedulable.
 - Don't add TikTok music; the videos have their own audio.
 
